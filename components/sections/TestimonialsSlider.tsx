@@ -87,17 +87,17 @@ export default function TestimonialsSlider() {
         <div
           onMouseEnter={handleEnter}
           onMouseLeave={handleLeave}
-          className="relative mt-12 min-h-[20rem] sm:min-h-[16rem]"
+          className="relative mt-10 min-h-[24rem] sm:mt-12 sm:min-h-[17rem]"
         >
-          <Quote className="mx-auto mb-6 size-12 text-gold/50" />
+          <Quote className="mx-auto mb-5 size-10 text-gold/50 sm:mb-6 sm:size-12" />
           {TESTIMONIALS.map((t, i) => (
             <blockquote
               key={t.id}
               data-slide
-              className="absolute inset-x-0 top-16 mx-auto"
+              className="absolute inset-x-0 top-14 mx-auto sm:top-16"
               style={{ opacity: i === 0 ? 1 : 0 }}
             >
-              <p className="font-display text-2xl font-medium leading-relaxed text-cream sm:text-3xl">
+              <p className="font-display text-xl font-medium leading-relaxed text-cream sm:text-2xl lg:text-3xl">
                 &ldquo;{t.quote}&rdquo;
               </p>
               <footer className="mt-7">

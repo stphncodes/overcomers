@@ -180,19 +180,17 @@ export const LEADERSHIP: Leader[] = [
     name: "Bishop Jesse Dibal",
     role: "Presiding Bishop & Senior Pastor",
     bio: "A passionate shepherd and visionary leader, Bishop Jesse Dibal co-pilots JCFOLOM with a mandate to reach the lost and build authentic communities of genuine believers across the Northeast.",
-    image: "/images/leaders/bishop.jpg",
+    image: "/jesse.jpg",
   },
   {
     name: "Rev. (Mrs.) Dibal",
     role: "Mother of the House",
     bio: "Standing alongside the Bishop, she nurtures the women and families of the assembly with grace, wisdom, and a deep heart for discipleship.",
-    image: "/images/leaders/mother.jpg",
   },
   {
     name: "Pastorate Team",
     role: "Associate Pastors & Elders",
     bio: "A dedicated team of pastors, elders, and ministry leaders serving the family across worship, teaching, outreach, and community welfare.",
-    image: "/images/leaders/team.jpg",
   },
 ];
 

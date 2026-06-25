@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { CHURCH } from "@/lib/constants";
 
 interface LogoProps {
@@ -13,12 +14,15 @@ interface LogoProps {
 
 function Mark() {
   return (
-    <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold-soft via-gold to-gold-deep shadow-[0_6px_20px_-6px_rgba(212,160,23,0.7)]">
-      {/* monogram cross */}
-      <svg viewBox="0 0 24 24" className="size-6 text-purple-deep" fill="currentColor">
-        <rect x="10" y="3" width="4" height="18" rx="1" />
-        <rect x="5" y="8" width="14" height="4" rx="1" />
-      </svg>
+    <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_6px_20px_-6px_rgba(212,160,23,0.7)] ring-1 ring-gold/40">
+      <Image
+        src="/logo.jpg"
+        alt={`${CHURCH.aka} logo`}
+        fill
+        sizes="44px"
+        className="object-cover"
+        priority
+      />
     </span>
   );
 }

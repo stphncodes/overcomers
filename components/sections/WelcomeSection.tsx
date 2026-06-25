@@ -1,12 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { User } from "lucide-react";
+import Image from "next/image";
 import { gsap, useGSAP, EASE, prefersReducedMotion } from "@/lib/animations";
 import { CHURCH } from "@/lib/constants";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
 export default function WelcomeSection() {
   const root = useRef<HTMLElement>(null);
@@ -46,10 +45,12 @@ export default function WelcomeSection() {
             data-reveal-img
             className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-purple/20"
           >
-            <ImagePlaceholder
-              label="Bishop Jesse Dibal"
-              icon={User}
-              className="size-full"
+            <Image
+              src="/jesse.jpg"
+              alt={`${CHURCH.leader}, ${CHURCH.leaderRole}`}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[55%_15%]"
             />
           </div>
           {/* floating credential card */}

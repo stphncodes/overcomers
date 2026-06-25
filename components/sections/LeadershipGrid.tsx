@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { User } from "lucide-react";
 import { gsap, useGSAP, EASE, prefersReducedMotion } from "@/lib/animations";
 import { LEADERSHIP, FACEBOOK_LEADER } from "@/lib/constants";
@@ -44,11 +45,21 @@ export default function LeadershipGrid() {
             <div key={leader.name} data-leader>
               <Card variant="solid" tilt={7} className="h-full overflow-hidden p-0">
                 <div className="relative aspect-[4/3] [transform:translateZ(30px)]">
-                  <ImagePlaceholder
-                    label={leader.name}
-                    icon={User}
-                    className="size-full"
-                  />
+                  {leader.image ? (
+                    <Image
+                      src={leader.image}
+                      alt={`${leader.name}, ${leader.role}`}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover object-[55%_18%]"
+                    />
+                  ) : (
+                    <ImagePlaceholder
+                      label={leader.name}
+                      icon={User}
+                      className="size-full"
+                    />
+                  )}
                   {i === 0 && (
                     <a
                       href={FACEBOOK_LEADER}

@@ -67,17 +67,17 @@ export default function StatsBar() {
   return (
     <section
       ref={root}
-      className="grain relative overflow-hidden bg-purple-deep py-20 text-cream"
+      className="grain relative overflow-hidden bg-purple-deep py-16 text-cream sm:py-20"
     >
       <div className="radial-purple pointer-events-none absolute inset-0 opacity-50" />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-10 px-5 sm:gap-8 sm:px-8 lg:grid-cols-4">
         {STATS.map((stat) => (
           <div
             key={stat.label}
             data-stat
             className="flex flex-col items-center text-center"
           >
-            <div className="relative grid size-36 place-items-center">
+            <div className="relative grid size-32 place-items-center sm:size-36">
               <svg
                 viewBox="0 0 120 120"
                 className="absolute inset-0 size-full -rotate-90"

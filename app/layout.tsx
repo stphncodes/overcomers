@@ -52,9 +52,9 @@ export const metadata: Metadata = {
       "A Spirit-filled family church in Northeastern Nigeria since 1995. Streams of Life, Jalingo. A home for all.",
     images: [
       {
-        url: "/images/og.jpg",
-        width: 1200,
-        height: 630,
+        url: "/hero.jpg",
+        width: 1512,
+        height: 1000,
         alt: "JCFOLOM – Overcomers Assembly",
       },
     ],
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     title: "JCFOLOM – Overcomers Assembly",
     description:
       "Spirit-filled family church in Northeastern Nigeria since 1995. A home for all.",
-    images: ["/images/og.jpg"],
+    images: ["/hero.jpg"],
   },
   robots: {
     index: true,
@@ -88,8 +88,8 @@ const jsonLd = {
   description:
     "Spirit-filled family church in Northeastern Nigeria founded in 1995.",
   url: CHURCH.url,
-  logo: `${CHURCH.url}/images/logo.png`,
-  image: `${CHURCH.url}/images/og.jpg`,
+  logo: `${CHURCH.url}/logo.jpg`,
+  image: `${CHURCH.url}/hero.jpg`,
   telephone: CHURCH.phone,
   email: CHURCH.email,
   foundingDate: "1995-06",

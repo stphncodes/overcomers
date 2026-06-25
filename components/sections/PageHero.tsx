@@ -38,9 +38,9 @@ export default function PageHero({
         return;
       }
       const split = new SplitText(heading.current, { type: "chars,words" });
+      gsap.set("[data-ph]", { opacity: 1 });
       const tl = gsap.timeline({ defaults: { ease: EASE.expo } });
-      tl.set("[data-ph]", { opacity: 1 })
-        .from("[data-ph-crumb]", { opacity: 0, y: 16, duration: 0.6 })
+      tl.from("[data-ph-crumb]", { opacity: 0, y: 16, duration: 0.6 })
         .from(
           split.chars,
           {
@@ -63,7 +63,7 @@ export default function PageHero({
   return (
     <section
       ref={root}
-      className="grain relative flex min-h-[58vh] items-end overflow-hidden bg-charcoal pb-14 pt-32"
+      className="grain relative isolate flex min-h-[58vh] items-end overflow-hidden bg-charcoal pb-14 pt-32"
     >
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_30%,#3a0a63_0%,#1a1a2e_60%,#0d0d18_100%)]" />
@@ -94,7 +94,7 @@ export default function PageHero({
         <h1
           ref={heading}
           data-ph
-          className="max-w-4xl font-display text-5xl font-black leading-[0.98] text-cream opacity-0 sm:text-6xl lg:text-7xl"
+          className="max-w-4xl font-display text-[clamp(2.25rem,8.5vw,3rem)] font-black leading-[1.02] text-cream opacity-0 sm:text-6xl sm:leading-[0.98] lg:text-7xl"
         >
           {title}
         </h1>

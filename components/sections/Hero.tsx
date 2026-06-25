@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { Play, ChevronDown } from "lucide-react";
 import {
   gsap,
@@ -26,7 +27,7 @@ export default function Hero() {
       if (!heading.current || !tagline.current) return;
 
       if (prefersReducedMotion()) {
-        gsap.set("[data-hero]", { opacity: 1 });
+        gsap.set("[data-hero], [data-cta], [data-cue]", { opacity: 1 });
         return;
       }
 
@@ -42,9 +43,12 @@ export default function Hero() {
         yoyo: true,
       });
 
+      // Reveal the pre-hidden (opacity-0) elements before animating them in,
+      // so from() tweens capture opacity:1 as their destination.
+      gsap.set("[data-hero], [data-cta], [data-cue]", { opacity: 1 });
+
       const tl = gsap.timeline({ defaults: { ease: EASE.expo } });
-      tl.set("[data-hero]", { opacity: 1 })
-        .from("[data-eyebrow]", { opacity: 0, y: 24, duration: 0.8 })
+      tl.from("[data-eyebrow]", { opacity: 0, y: 24, duration: 0.8 })
         .from(
           nameSplit.chars,
           {
@@ -103,13 +107,22 @@ export default function Hero() {
   return (
     <section
       ref={root}
-      className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-charcoal"
+      className="grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-charcoal"
     >
       {/* Ken Burns background layers */}
       <div ref={ken} className="absolute inset-0 -z-10 origin-center">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,#3a0a63_0%,#1a1a2e_55%,#0d0d18_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(212,160,23,0.18),transparent_45%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-transparent to-ink" />
+        <Image
+          src="/hero.jpg"
+          alt="Spirit-filled worship at Overcomers Assembly"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* purple tint + legibility gradients (text sits on the left) */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(75,0,130,0.4),transparent_55%)] mix-blend-multiply" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink" />
       </div>
 
       <CrossSilhouette className="absolute right-[6%] top-1/2 h-[72%] -translate-y-1/2" />
@@ -119,16 +132,20 @@ export default function Hero() {
         <p
           data-hero
           data-eyebrow
-          className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold opacity-0 sm:text-sm"
+          className="mb-6 flex max-w-md items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold opacity-0 sm:text-sm sm:tracking-[0.3em]"
         >
-          <span className="h-px w-8 bg-gold/70" />
-          {CHURCH.shortName} · {CHURCH.name}
+          <span className="hidden h-px w-8 shrink-0 bg-gold/70 sm:block" />
+          <span>
+            {CHURCH.shortName} ·{" "}
+            <span className="sm:hidden">{CHURCH.aka}</span>
+            <span className="hidden sm:inline">{CHURCH.name}</span>
+          </span>
         </p>
 
         <h1
           ref={heading}
           data-hero
-          className="max-w-4xl font-display text-5xl font-black leading-[0.95] text-cream opacity-0 sm:text-7xl lg:text-8xl"
+          className="max-w-4xl font-display text-[clamp(2.25rem,9vw,3.25rem)] font-black leading-[0.95] text-cream opacity-0 sm:text-7xl lg:text-8xl"
         >
           Overcomers Assembly
         </h1>
@@ -159,14 +176,21 @@ export default function Hero() {
           A Home For All · Advancing God&apos;s Kingdom Since 1995
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <span data-cta className="inline-block opacity-0">
-            <Button href="/contact" size="lg">
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <span data-cta className="block w-full opacity-0 sm:inline-block sm:w-auto">
+            <Button href="/contact" size="lg" className="w-full sm:w-auto">
               Join Us Sunday
             </Button>
           </span>
-          <span data-cta className="inline-block opacity-0">
-            <Button href="#watch" variant="secondary" size="lg" icon={Play} iconPosition="left">
+          <span data-cta className="block w-full opacity-0 sm:inline-block sm:w-auto">
+            <Button
+              href="#watch"
+              variant="secondary"
+              size="lg"
+              icon={Play}
+              iconPosition="left"
+              className="w-full sm:w-auto"
+            >
               Watch Live
             </Button>
           </span>
