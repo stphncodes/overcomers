@@ -1,0 +1,117 @@
+"use client";
+
+import { useRef } from "react";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import {
+  gsap,
+  useGSAP,
+  SplitText,
+  EASE,
+  prefersReducedMotion,
+} from "@/lib/animations";
+import ParticleField from "@/components/ui/ParticleField";
+import CrossSilhouette from "@/components/ui/CrossSilhouette";
+
+interface PageHeroProps {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  /** Current page label for the breadcrumb. */
+  crumb: string;
+}
+
+export default function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  crumb,
+}: PageHeroProps) {
+  const root = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useGSAP(
+    () => {
+      if (!heading.current) return;
+      if (prefersReducedMotion()) {
+        gsap.set("[data-ph]", { opacity: 1 });
+        return;
+      }
+      const split = new SplitText(heading.current, { type: "chars,words" });
+      const tl = gsap.timeline({ defaults: { ease: EASE.expo } });
+      tl.set("[data-ph]", { opacity: 1 })
+        .from("[data-ph-crumb]", { opacity: 0, y: 16, duration: 0.6 })
+        .from(
+          split.chars,
+          {
+            opacity: 0,
+            yPercent: 120,
+            rotationX: -85,
+            transformPerspective: 700,
+            stagger: 0.03,
+            duration: 0.8,
+          },
+          "-=0.2",
+        )
+        .from("[data-ph-rule]", { scaleX: 0, duration: 0.7 }, "-=0.4")
+        .from("[data-ph-sub]", { opacity: 0, y: 20, duration: 0.7 }, "-=0.4");
+      return () => split.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <section
+      ref={root}
+      className="grain relative flex min-h-[58vh] items-end overflow-hidden bg-charcoal pb-14 pt-32"
+    >
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_30%,#3a0a63_0%,#1a1a2e_60%,#0d0d18_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-ink" />
+      </div>
+      <CrossSilhouette className="absolute right-[8%] top-1/2 h-[60%] -translate-y-1/2" />
+      <ParticleField count={18} />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <nav
+          data-ph
+          data-ph-crumb
+          className="mb-6 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-cream/55 opacity-0"
+        >
+          <Link href="/" className="transition-colors hover:text-gold">
+            Home
+          </Link>
+          <ChevronRight className="size-3.5 text-gold/60" />
+          <span className="text-gold">{crumb}</span>
+        </nav>
+
+        <p
+          data-ph
+          className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-gold opacity-0"
+        >
+          {eyebrow}
+        </p>
+        <h1
+          ref={heading}
+          data-ph
+          className="max-w-4xl font-display text-5xl font-black leading-[0.98] text-cream opacity-0 sm:text-6xl lg:text-7xl"
+        >
+          {title}
+        </h1>
+        <span
+          data-ph-rule
+          className="mt-6 block h-1 w-24 origin-left rounded-full bg-gradient-to-r from-gold via-gold-soft to-gold-deep"
+        />
+        {subtitle && (
+          <p
+            data-ph
+            data-ph-sub
+            className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/75 opacity-0"
+          >
+            {subtitle}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}

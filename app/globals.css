@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
+/* ============================================================
+   JCFOLOM — Overcomers Assembly
+   Design System: deep royal purple, gold/amber, cream, charcoal
+   Fonts: Playfair Display (display) + Inter (body)
+   ============================================================ */
+
+@theme {
+  /* Brand palette */
+  --color-purple: #4b0082;
+  --color-purple-deep: #2e0050;
+  --color-purple-glow: #6b21a8;
+  --color-gold: #d4a017;
+  --color-gold-soft: #e8c25a;
+  --color-gold-deep: #a87d10;
+  --color-cream: #fdf8f0;
+  --color-charcoal: #1a1a2e;
+  --color-charcoal-soft: #25253f;
+  --color-ink: #12121f;
+
+  /* Semantic background/foreground */
+  --color-background: #ffffff;
+  --color-foreground: #1a1a2e;
+
+  /* Fonts (wired to next/font CSS variables) */
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  /* Easing tokens (mirror lib/animations.ts) */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Radii */
+  --radius-card: 1.25rem;
+}
+
+/* ------------------------------------------------------------
+   Base
+   ------------------------------------------------------------ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a2e;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-charcoal);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-purple), var(--color-purple-deep));
+  border-radius: 999px;
+  border: 2px solid var(--color-charcoal);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-deep);
+}
+
+/* ------------------------------------------------------------
+   Utility classes
+   ------------------------------------------------------------ */
+
+/* Frosted glass card (used on dark sections) */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 160, 23, 0.18);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.glass-strong {
+  background: rgba(26, 26, 46, 0.55);
+  border: 1px solid rgba(212, 160, 23, 0.22);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Film-grain / noise overlay for hero drama */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(110deg, #e8c25a 0%, #d4a017 45%, #a87d10 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Radial purple glow */
+.radial-purple {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(107, 33, 168, 0.45) 0%,
+    rgba(75, 0, 130, 0.15) 40%,
+    transparent 70%
+  );
+}
+
+/* Section vertical rhythm */
+.section-pad {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+/* Subtle gold divider */
+.gold-rule {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+/* Keep split-text chars from clipping */
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+
+/* Hide content before GSAP first paint (avoids flash of unanimated content) */
+.gsap-hidden {
+  visibility: hidden;
+}
+
+/* Perspective container for 3D tilt cards */
+.perspective {
+  perspective: 1000px;
+}
+
+/* ------------------------------------------------------------
+   Accessibility — respect reduced motion
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .gsap-hidden {
+    visibility: visible !important;
+  }
 }

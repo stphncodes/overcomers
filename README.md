@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JCFOLOM — Overcomers Assembly
 
-## Getting Started
+A modern, cinematic website for **Jesus Christ For Our Land Outreach Ministries
+(JCFOLOM)** — also known as **Overcomers Assembly / Streams of Life**, Jalingo,
+Taraba State, Nigeria. _A home for all · Advancing God's kingdom since 1995._
 
-First, run the development server:
+## Tech stack
+
+- **Next.js 16** (App Router, React 19) — the project requested Next 15; the
+  latest scaffold installs 16, which is a clean, fully App-Router-compatible
+  superset. Everything is on the App Router as specified.
+- **TypeScript** (strict) · **Tailwind CSS v4**
+- **GSAP 3.15** + ScrollTrigger, TextPlugin, SplitText, DrawSVGPlugin
+  (all free in GSAP ≥ 3.13) via the **`useGSAP()`** hook from `@gsap/react`
+- **lucide-react** icons (brand icons are custom SVGs — lucide 1.x dropped them)
+- **React Hook Form + Zod** for forms
+- SEO: Metadata API, Open Graph, Twitter cards, JSON-LD `Church` schema,
+  `sitemap.xml`, `robots.txt`
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint     # eslint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  layout.tsx            Root layout: fonts, metadata, JSON-LD, Navbar, Footer,
+                        PageTransition curtain, WhatsApp FAB
+  page.tsx              Home
+  about|sermons|ministries|events|give|contact/page.tsx
+  sitemap.ts · robots.ts · globals.css
+components/
+  layout/   Navbar, MobileMenu, Footer, PageTransition, WhatsAppFab
+  sections/ Hero, QuickInfo, WelcomeSection, StatsBar, SermonFeature,
+            MinistriesScroll, EventsSection, TestimonialsSlider,
+            NewsletterSection, PageHero, HistoryTimeline, VisionMission,
+            CoreValuesGrid, LeadershipGrid, SermonsView, EventsView,
+            ScriptureBanner, GivingTiers, BuildingFund, ContactView, CallToAction
+  ui/       Button, Card (3D tilt), SectionHeading, ParticleField,
+            CrossSilhouette, Logo, SocialIcon, ImagePlaceholder
+lib/
+  constants.ts   Single source of truth for ALL church content
+  animations.ts  Reusable GSAP presets + plugin registration
+  types.ts · format.ts
+public/images/   Drop real photos here (see images/README.md)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Animation system
 
-## Learn More
+All scroll/entrance animation runs through `useGSAP()` (auto-cleanup) and is
+gated by `prefers-reduced-motion`. Plugins are registered once in
+`lib/animations.ts`. Highlights: SplitText hero reveal, Ken-Burns + gold-dust
+particles, DrawSVG lines & stat rings, count-ups, pinned horizontal Ministries
+scroll (desktop) with mobile swipe fallback, deck-of-cards Events fan-out,
+crossfade testimonials, ripple giving tiers, Malachi typewriter, animated
+floating form labels, page-transition curtain, and the WhatsApp heartbeat FAB.
 
-To learn more about Next.js, take a look at the following resources:
+## ⚠️ Placeholders to replace before going live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit `lib/constants.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `CHURCH.phone` / `CHURCH.whatsapp` — real phone & WhatsApp number
+- `CHURCH.email`, `CHURCH.url` — real email and production domain
+- `BANK_DETAILS` — real bank name / account name / number
+- `BUILDING_FUND` — real raised/goal figures
+- `SERMONS[].youtubeId` — set to enable the embedded YouTube player
+- `SOCIAL_LINKS` — real YouTube / Instagram URLs (Facebook is set)
+- `TIMELINE`, `LEADERSHIP` — confirm dates/names with the church
 
-## Deploy on Vercel
+Then add real **WebP** images to `public/images/` (see `public/images/README.md`)
+and swap `<ImagePlaceholder />` for `next/image`. Wire the giving + contact +
+newsletter forms to your payment/email provider (they are demo-only today).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel-ready. Push to a Git repo, import into Vercel — no extra config needed.
+Set the production domain on `CHURCH.url` so canonical URLs, OG tags, sitemap,
+and robots point at the right host.
