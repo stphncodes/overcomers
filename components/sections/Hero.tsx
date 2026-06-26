@@ -3,13 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Play, ChevronDown } from "lucide-react";
-import {
-  gsap,
-  useGSAP,
-  SplitText,
-  EASE,
-  prefersReducedMotion,
-} from "@/lib/animations";
+import { gsap, useGSAP, EASE, prefersReducedMotion } from "@/lib/animations";
 import { CHURCH } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 import ParticleField from "@/components/ui/ParticleField";
@@ -17,22 +11,22 @@ import CrossSilhouette from "@/components/ui/CrossSilhouette";
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const tagline = useRef<HTMLParagraphElement>(null);
   const ken = useRef<HTMLDivElement>(null);
   const line = useRef<SVGLineElement>(null);
 
+  // Rendered as real spans (no runtime SplitText) so the heading/tagline are
+  // always complete in the DOM and survive React StrictMode + HMR.
+  const nameWords = "Overcomers Assembly".split(" ");
+  const tagWords = "A Home For All · Advancing God's Kingdom Since 1995".split(" ");
+
   useGSAP(
     () => {
-      if (!heading.current || !tagline.current) return;
+      if (!root.current) return;
 
       if (prefersReducedMotion()) {
         gsap.set("[data-hero], [data-cta], [data-cue]", { opacity: 1 });
         return;
       }
-
-      const nameSplit = new SplitText(heading.current, { type: "chars" });
-      const tagSplit = new SplitText(tagline.current, { type: "words" });
 
       // Slow Ken Burns zoom on the background, looping.
       gsap.to(ken.current, {
@@ -50,7 +44,7 @@ export default function Hero() {
       const tl = gsap.timeline({ defaults: { ease: EASE.expo } });
       tl.from("[data-eyebrow]", { opacity: 0, y: 24, duration: 0.8 })
         .from(
-          nameSplit.chars,
+          "[data-char]",
           {
             opacity: 0,
             yPercent: 120,
@@ -59,6 +53,7 @@ export default function Hero() {
             transformPerspective: 800,
             stagger: 0.05,
             duration: 0.9,
+            clearProps: "transform",
           },
           "-=0.3",
         )
@@ -69,8 +64,8 @@ export default function Hero() {
           "-=0.4",
         )
         .from(
-          tagSplit.words,
-          { opacity: 0, y: 22, stagger: 0.06, duration: 0.6 },
+          "[data-tagword]",
+          { opacity: 0, y: 22, stagger: 0.06, duration: 0.6, clearProps: "transform" },
           "-=0.5",
         )
         .from(
@@ -95,11 +90,6 @@ export default function Hero() {
         repeat: -1,
         yoyo: true,
       });
-
-      return () => {
-        nameSplit.revert();
-        tagSplit.revert();
-      };
     },
     { scope: root },
   );
@@ -143,11 +133,21 @@ export default function Hero() {
         </p>
 
         <h1
-          ref={heading}
           data-hero
-          className="max-w-4xl font-display text-[clamp(2.25rem,9vw,3.25rem)] font-black leading-[0.95] text-cream opacity-0 sm:text-7xl lg:text-8xl"
+          className="max-w-4xl font-display text-[clamp(2.25rem,9vw,3.25rem)] font-black leading-[0.95] text-cream opacity-0 [perspective:800px] sm:text-7xl lg:text-8xl"
         >
-          Overcomers Assembly
+          {nameWords.map((word, wi) => (
+            <span key={`w-${wi}`} className="inline-block whitespace-nowrap">
+              {word.split("").map((ch, ci) => (
+                <span key={`c-${wi}-${ci}`} data-char className="inline-block">
+                  {ch}
+                </span>
+              ))}
+              {wi < nameWords.length - 1 && (
+                <span className="inline-block">&nbsp;</span>
+              )}
+            </span>
+          ))}
         </h1>
 
         <svg
@@ -169,11 +169,14 @@ export default function Hero() {
         </svg>
 
         <p
-          ref={tagline}
           data-hero
           className="mt-7 max-w-2xl text-lg font-light leading-relaxed text-cream/85 opacity-0 sm:text-2xl"
         >
-          A Home For All · Advancing God&apos;s Kingdom Since 1995
+          {tagWords.map((w, i) => (
+            <span key={`tag-${i}`} data-tagword className="mr-[0.25em] inline-block">
+              {w}
+            </span>
+          ))}
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

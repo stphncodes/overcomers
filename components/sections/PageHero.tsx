@@ -3,13 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import {
-  gsap,
-  useGSAP,
-  SplitText,
-  EASE,
-  prefersReducedMotion,
-} from "@/lib/animations";
+import { gsap, useGSAP, EASE, prefersReducedMotion } from "@/lib/animations";
 import ParticleField from "@/components/ui/ParticleField";
 import CrossSilhouette from "@/components/ui/CrossSilhouette";
 
@@ -28,34 +22,38 @@ export default function PageHero({
   crumb,
 }: PageHeroProps) {
   const root = useRef<HTMLElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
+
+  // Title words rendered as real spans (no runtime SplitText) so the heading is
+  // always complete in the DOM and survives React StrictMode + HMR.
+  const words = title.trim().split(/\s+/);
 
   useGSAP(
     () => {
-      if (!heading.current) return;
+      if (!root.current) return;
       if (prefersReducedMotion()) {
-        gsap.set("[data-ph]", { opacity: 1 });
+        gsap.set("[data-ph], [data-ph-word]", { opacity: 1 });
         return;
       }
-      const split = new SplitText(heading.current, { type: "chars,words" });
+      // Reveal pre-hidden containers, then animate in (plays on mount).
       gsap.set("[data-ph]", { opacity: 1 });
       const tl = gsap.timeline({ defaults: { ease: EASE.expo } });
       tl.from("[data-ph-crumb]", { opacity: 0, y: 16, duration: 0.6 })
         .from(
-          split.chars,
+          "[data-ph-word]",
           {
             opacity: 0,
             yPercent: 120,
-            rotationX: -85,
+            rotateX: -85,
+            transformOrigin: "50% 100%",
             transformPerspective: 700,
-            stagger: 0.03,
+            stagger: 0.08,
             duration: 0.8,
+            clearProps: "transform",
           },
           "-=0.2",
         )
         .from("[data-ph-rule]", { scaleX: 0, duration: 0.7 }, "-=0.4")
         .from("[data-ph-sub]", { opacity: 0, y: 20, duration: 0.7 }, "-=0.4");
-      return () => split.revert();
     },
     { scope: root },
   );
@@ -92,11 +90,13 @@ export default function PageHero({
           {eyebrow}
         </p>
         <h1
-          ref={heading}
-          data-ph
-          className="max-w-4xl font-display text-[clamp(2.25rem,8.5vw,3rem)] font-black leading-[1.02] text-cream opacity-0 sm:text-6xl sm:leading-[0.98] lg:text-7xl"
+          className="max-w-4xl font-display text-[clamp(2.25rem,8.5vw,3rem)] font-black leading-[1.02] text-cream [perspective:700px] sm:text-6xl sm:leading-[0.98] lg:text-7xl"
         >
-          {title}
+          {words.map((w, i) => (
+            <span key={`w-${i}`} data-ph-word className="mr-[0.25em] inline-block">
+              {w}
+            </span>
+          ))}
         </h1>
         <span
           data-ph-rule

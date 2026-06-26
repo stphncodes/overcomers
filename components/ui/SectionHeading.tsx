@@ -1,13 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  gsap,
-  useGSAP,
-  SplitText,
-  EASE,
-  prefersReducedMotion,
-} from "@/lib/animations";
+import { gsap, useGSAP, EASE, prefersReducedMotion } from "@/lib/animations";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -32,58 +26,72 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   const root = useRef<HTMLDivElement>(null);
 
+  // Words are rendered as real spans (not split at runtime by SplitText), so the
+  // title is always complete in the DOM/SSR and survives React StrictMode + HMR.
+  const titleWords = title.trim().split(/\s+/);
+  const highlightWords = highlight ? highlight.trim().split(/\s+/) : [];
+
   useGSAP(
     () => {
       if (!root.current) return;
 
       if (prefersReducedMotion()) {
-        gsap.set(root.current.querySelectorAll("[data-anim]"), { opacity: 1 });
+        gsap.set(root.current.querySelectorAll("[data-anim], [data-word], [data-rule]"), {
+          opacity: 1,
+          y: 0,
+          scaleX: 1,
+        });
         return;
       }
 
-      const heading = root.current.querySelector<HTMLElement>("[data-heading]");
-      const split = heading ? new SplitText(heading, { type: "words" }) : null;
+      const trigger = { trigger: root.current, start: "top 85%", once: true };
 
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: root.current, start: "top 82%" },
-      });
-
+      // immediateRender:false → nothing is hidden until the trigger fires, so a
+      // missed/stale trigger leaves everything fully visible (never blank).
       if (eyebrow) {
-        tl.from("[data-eyebrow]", {
+        gsap.from("[data-eyebrow]", {
           opacity: 0,
           y: 16,
           duration: 0.6,
           ease: EASE.smooth,
+          immediateRender: false,
+          scrollTrigger: trigger,
         });
       }
-      if (split) {
-        tl.from(
-          split.words,
-          {
-            opacity: 0,
-            yPercent: 110,
-            rotateX: -80,
-            duration: 0.8,
-            ease: EASE.expo,
-            stagger: 0.08,
-          },
-          eyebrow ? "-=0.3" : 0,
-        );
-      }
-      tl.from(
-        "[data-rule]",
-        { scaleX: 0, transformOrigin: align === "center" ? "center" : "left", duration: 0.8, ease: EASE.smooth },
-        "-=0.5",
-      );
+      gsap.from("[data-word]", {
+        opacity: 0,
+        yPercent: 110,
+        rotateX: -80,
+        transformOrigin: "50% 100%",
+        transformPerspective: 600,
+        duration: 0.7,
+        ease: EASE.expo,
+        stagger: 0.06,
+        delay: eyebrow ? 0.15 : 0,
+        immediateRender: false,
+        clearProps: "transform",
+        scrollTrigger: trigger,
+      });
+      gsap.from("[data-rule]", {
+        scaleX: 0,
+        transformOrigin: align === "center" ? "center" : "left",
+        duration: 0.7,
+        ease: EASE.smooth,
+        delay: 0.3,
+        immediateRender: false,
+        scrollTrigger: trigger,
+      });
       if (subtitle) {
-        tl.from(
-          "[data-subtitle]",
-          { opacity: 0, y: 20, duration: 0.7, ease: EASE.smooth },
-          "-=0.4",
-        );
+        gsap.from("[data-subtitle]", {
+          opacity: 0,
+          y: 20,
+          duration: 0.6,
+          ease: EASE.smooth,
+          delay: 0.35,
+          immediateRender: false,
+          scrollTrigger: trigger,
+        });
       }
-
-      return () => split?.revert();
     },
     { scope: root },
   );
@@ -106,20 +114,28 @@ export default function SectionHeading({
         </span>
       )}
       <h2
-        data-heading
-        data-anim
-        className={`max-w-3xl text-balance text-3xl font-bold leading-[1.1] sm:text-4xl lg:text-5xl ${
+        className={`max-w-3xl text-balance text-3xl font-bold leading-[1.1] [perspective:600px] sm:text-4xl lg:text-5xl ${
           dark ? "text-cream" : "text-charcoal"
         }`}
       >
-        {title}
-        {highlight && <span className="text-gold-gradient"> {highlight}</span>}
+        {titleWords.map((w, i) => (
+          <span key={`t-${i}`} data-word className="mr-[0.25em] inline-block">
+            {w}
+          </span>
+        ))}
+        {highlightWords.map((w, i) => (
+          <span
+            key={`h-${i}`}
+            data-word
+            className="mr-[0.25em] inline-block text-gold-gradient"
+          >
+            {w}
+          </span>
+        ))}
       </h2>
       <span
         data-rule
-        className={`mt-6 block h-1 w-24 rounded-full bg-gradient-to-r from-gold via-gold-soft to-gold-deep ${
-          align === "center" ? "" : ""
-        }`}
+        className="mt-6 block h-1 w-24 rounded-full bg-gradient-to-r from-gold via-gold-soft to-gold-deep"
       />
       {subtitle && (
         <p
