@@ -51,22 +51,34 @@ export default function EventsView() {
   useGSAP(
     () => {
       if (!root.current || prefersReducedMotion()) return;
-      gsap.from("[data-event-card]", {
-        scrollTrigger: {
-          trigger: "[data-deck]",
-          start: "top 82%",
-          end: "top 30%",
-          scrub: 1,
+      // One-shot reveal; immediateRender:false keeps cards visible until the
+      // trigger fires so they can never get stuck blank.
+      gsap.fromTo(
+        "[data-event-card]",
+        {
+          opacity: 0,
+          y: 70,
+          rotation: (i: number) => (i % 2 === 0 ? -5 : 5),
+          scale: 0.9,
+          transformOrigin: "bottom center",
         },
-        xPercent: (i: number) => (i % 2 === 0 ? -55 : 55),
-        rotation: (i: number) => (i % 2 === 0 ? -6 : 6),
-        y: 90,
-        scale: 0.85,
-        opacity: 0,
-        transformOrigin: "bottom center",
-        stagger: 0.06,
-        ease: "power2.out",
-      });
+        {
+          opacity: 1,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.1,
+          immediateRender: false,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "[data-deck]",
+            start: "top 82%",
+            once: true,
+          },
+        },
+      );
     },
     { scope: root },
   );

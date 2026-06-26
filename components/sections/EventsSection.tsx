@@ -17,23 +17,35 @@ export default function EventsSection() {
     () => {
       if (!root.current || prefersReducedMotion()) return;
 
-      // Deck-of-cards: start stacked + rotated near center, fan into place on scroll.
-      gsap.from("[data-event-card]", {
-        scrollTrigger: {
-          trigger: "[data-deck]",
-          start: "top 85%",
-          end: "top 35%",
-          scrub: 1,
+      // One-shot fan-in reveal. immediateRender:false keeps the cards visible
+      // until the trigger fires, so they can never get stuck blank (e.g. if the
+      // pinned Ministries section above shifts ScrollTrigger positions).
+      gsap.fromTo(
+        "[data-event-card]",
+        {
+          opacity: 0,
+          y: 70,
+          rotation: (i: number) => (i % 2 === 0 ? -5 : 5),
+          scale: 0.92,
+          transformOrigin: "bottom center",
         },
-        xPercent: (i: number) => (1 - i) * 70,
-        rotation: (i: number) => (1 - i) * 7,
-        y: 80,
-        scale: 0.88,
-        opacity: 0,
-        transformOrigin: "bottom center",
-        stagger: 0.08,
-        ease: "power2.out",
-      });
+        {
+          opacity: 1,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.12,
+          immediateRender: false,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "[data-deck]",
+            start: "top 85%",
+            once: true,
+          },
+        },
+      );
     },
     { scope: root },
   );

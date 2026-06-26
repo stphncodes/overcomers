@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
 import WhatsAppFab from "@/components/layout/WhatsAppFab";
+import ScrollManager from "@/components/layout/ScrollManager";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -118,6 +119,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <ScrollManager />
         <PageTransition />
         <Navbar />
         <main className="flex-1">{children}</main>

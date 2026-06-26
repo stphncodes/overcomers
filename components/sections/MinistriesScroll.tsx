@@ -32,6 +32,7 @@ export default function MinistriesScroll() {
             scrub: 1,
             invalidateOnRefresh: true,
             anticipatePin: 1,
+            refreshPriority: 1,
           },
         });
 
