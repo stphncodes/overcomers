@@ -57,6 +57,7 @@ export default function StatsBar() {
           duration: 0.7,
           ease: EASE.smooth,
           stagger: 0.1,
+          immediateRender: false,
           scrollTrigger: { trigger: root.current, start: "top 85%" },
         });
       }

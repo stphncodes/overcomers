@@ -11,14 +11,22 @@ export default function CoreValuesGrid() {
   useGSAP(
     () => {
       if (!root.current || prefersReducedMotion()) return;
-      gsap.from("[data-value]", {
-        opacity: 0,
-        y: 50,
-        duration: 0.7,
-        ease: EASE.smooth,
-        stagger: 0.1,
-        scrollTrigger: { trigger: "[data-values-grid]", start: "top 80%" },
-      });
+      // immediateRender:false keeps the cards visible until the trigger fires,
+      // so they can never get stuck hidden if ScrollTrigger positions are stale.
+      gsap.fromTo(
+        "[data-value]",
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          ease: EASE.smooth,
+          stagger: 0.1,
+          immediateRender: false,
+          clearProps: "transform",
+          scrollTrigger: { trigger: "[data-values-grid]", start: "top 85%", once: true },
+        },
+      );
     },
     { scope: root },
   );

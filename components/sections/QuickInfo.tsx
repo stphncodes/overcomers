@@ -36,6 +36,7 @@ export default function QuickInfo() {
         duration: 0.8,
         ease: EASE.expo,
         stagger: 0.12,
+        immediateRender: false,
         scrollTrigger: { trigger: root.current, start: "top 90%" },
       });
     },

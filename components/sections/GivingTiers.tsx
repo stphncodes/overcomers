@@ -27,6 +27,7 @@ export default function GivingTiers() {
         duration: 0.6,
         ease: EASE.spring,
         stagger: 0.08,
+        immediateRender: false,
         scrollTrigger: { trigger: "[data-tier-grid]", start: "top 82%" },
       });
     },

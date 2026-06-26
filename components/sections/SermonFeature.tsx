@@ -22,6 +22,7 @@ export default function SermonFeature() {
         y: 40,
         duration: 1,
         ease: EASE.expo,
+        immediateRender: false,
         scrollTrigger: { trigger: root.current, start: "top 75%" },
       });
       gsap.from("[data-meta] > *", {
@@ -30,6 +31,7 @@ export default function SermonFeature() {
         duration: 0.7,
         ease: EASE.smooth,
         stagger: 0.12,
+        immediateRender: false,
         scrollTrigger: { trigger: "[data-meta]", start: "top 80%" },
       });
 

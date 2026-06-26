@@ -16,14 +16,22 @@ export default function LeadershipGrid() {
   useGSAP(
     () => {
       if (!root.current || prefersReducedMotion()) return;
-      gsap.from("[data-leader]", {
-        opacity: 0,
-        y: 60,
-        duration: 0.8,
-        ease: EASE.expo,
-        stagger: 0.14,
-        scrollTrigger: { trigger: "[data-leader-grid]", start: "top 80%" },
-      });
+      // immediateRender:false keeps the cards visible until the trigger fires,
+      // so they can never get stuck hidden if ScrollTrigger positions are stale.
+      gsap.fromTo(
+        "[data-leader]",
+        { opacity: 0, y: 60 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: EASE.expo,
+          stagger: 0.14,
+          immediateRender: false,
+          clearProps: "transform",
+          scrollTrigger: { trigger: "[data-leader-grid]", start: "top 85%", once: true },
+        },
+      );
     },
     { scope: root },
   );

@@ -27,6 +27,7 @@ export default function ScriptureBanner() {
         y: 16,
         duration: 0.8,
         delay: 0.3,
+        immediateRender: false,
         scrollTrigger: { trigger: root.current, start: "top 65%", once: true },
       });
     },

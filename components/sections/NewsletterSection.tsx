@@ -32,6 +32,7 @@ export default function NewsletterSection() {
         duration: 0.8,
         ease: "power3.out",
         stagger: 0.1,
+        immediateRender: false,
         scrollTrigger: { trigger: root.current, start: "top 80%" },
       });
     },

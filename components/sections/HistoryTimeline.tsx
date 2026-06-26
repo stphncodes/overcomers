@@ -42,12 +42,14 @@ export default function HistoryTimeline() {
           transformOrigin: fromLeft ? "right center" : "left center",
           duration: 1,
           ease: EASE.expo,
+          immediateRender: false,
           scrollTrigger: { trigger: node, start: "top 75%" },
         });
         gsap.from(dot, {
           scale: 0,
           duration: 0.6,
           ease: EASE.spring,
+          immediateRender: false,
           scrollTrigger: { trigger: node, start: "top 75%" },
         });
       });

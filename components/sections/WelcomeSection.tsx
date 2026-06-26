@@ -21,6 +21,7 @@ export default function WelcomeSection() {
           clipPath: "inset(0% 0% 0% 0%)",
           duration: 1.2,
           ease: EASE.expo,
+          immediateRender: false,
           scrollTrigger: { trigger: "[data-reveal-img]", start: "top 80%" },
         },
       );
@@ -30,6 +31,7 @@ export default function WelcomeSection() {
         duration: 0.8,
         ease: EASE.smooth,
         stagger: 0.12,
+        immediateRender: false,
         scrollTrigger: { trigger: "[data-welcome-text]", start: "top 78%" },
       });
     },
